@@ -46,7 +46,7 @@ aws cloudformation deploy \
   --template-file template.yaml \
   --stack-name rds-pii-redaction \
   --capabilities CAPABILITY_NAMED_IAM \
-  --parameter-overrides ProjectName=rds-pii-redaction EnvironmentType=demo
+  --parameter-overrides ProjectName=rds-pii-redaction EnvironmentType=single-az
 
 # Option 3: Use an existing VPC
 aws cloudformation deploy \
@@ -55,7 +55,7 @@ aws cloudformation deploy \
   --capabilities CAPABILITY_NAMED_IAM \
   --parameter-overrides \
     ProjectName=rds-pii-redaction \
-    EnvironmentType=demo \
+    EnvironmentType=single-az \
     ExistingVPCId=vpc-xxxxxxxx \
     ExistingPrivateSubnet1Id=subnet-xxxxxxxx \
     ExistingPrivateSubnet2Id=subnet-xxxxxxxx \
@@ -77,7 +77,7 @@ aws cloudformation describe-stacks \
 | `ProjectName` | `rds-pii-redaction` | Prefix for all resource names |
 | `DBInstanceClass` | `db.t3.medium` | RDS instance type |
 | `DBAllocatedStorage` | `20` | Storage in GB |
-| `EnvironmentType` | `demo` | `demo` or `production` |
+| `EnvironmentType` | `single-az` | `single-az` or `multi-az` |
 | `ExistingVPCId` | *(empty)* | Optional — use existing VPC |
 | `ExistingPrivateSubnet1Id` | *(empty)* | Optional — subnet in AZ1 |
 | `ExistingPrivateSubnet2Id` | *(empty)* | Optional — subnet in AZ2 |
@@ -112,7 +112,7 @@ aws cloudformation describe-stacks \
 - **HIPAA** — protection of PHI in database audit trails
 - **PCI-DSS** Requirement 3 — credit card number masking in logs
 
-## Estimated Monthly Cost (Demo)
+## Estimated Monthly Cost (single-az)
 
 | Resource | Estimated Cost |
 |----------|---------------|
